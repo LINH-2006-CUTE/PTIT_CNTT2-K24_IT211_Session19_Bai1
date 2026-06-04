@@ -13,9 +13,9 @@ import java.util.concurrent.TimeUnit;
 public class TokenService {
 
     private final String SECRET_KEY_STRING = "chuoi-bi-mat-sieu-cap-vip-pro-e-commerce-b1-2026";
-    private final SecretKey SECRET_KEY = Keys.hmacShaKeyFor(SECRET_KEY_STRING.getBytes(StandardCharsets.UTF_8));
+    public final SecretKey SECRET_KEY = Keys.hmacShaKeyFor(SECRET_KEY_STRING.getBytes(StandardCharsets.UTF_8));
 
-    private final long ACCESS_TOKEN_EXPIRATION_MS = TimeUnit.MINUTES.toMillis(15);
+    private final long ACCESS_TOKEN_EXPIRATION_MS = TimeUnit.SECONDS.toMillis(10);
 
     public String generateAccessToken(String username) {
         Date now = new Date();
